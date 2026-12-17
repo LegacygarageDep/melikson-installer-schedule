@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Melikson Installer Schedule</title>
+<style>
+:root{--red:#c41e24;--red-dark:#9e151a;--navy:#0f172a;--bg:#f4f6f9;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--green:#15803d;--green-bg:#dcfce7;--blue:#1d4ed8;--blue-bg:#dbeafe;--amber:#b45309;--amber-bg:#fef3c7;--danger:#b91c1c;--danger-bg:#fee2e2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.4}
+header{background:var(--navy);color:#fff;padding:12px 16px;border-bottom:3px solid var(--red);display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{background:var(--red);font-weight:800;font-size:14px;padding:6px 9px;border-radius:6px;letter-spacing:.5px}
+.brand h1{font-size:16px;font-weight:700}
+.brand span{font-size:12px;color:#94a3b8;display:block}
+.roles{display:flex;background:#1e293b;padding:4px;border-radius:10px;gap:4px;max-width:100%}
+.roles button{border:0;background:transparent;color:#cbd5e1;padding:9px 12px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.roles button.active{background:var(--red);color:#fff}
+.banner{background:#eff6ff;border-bottom:1px solid #bfdbfe;color:#1e40af;font-size:12.5px;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+main{max-width:1240px;margin:0 auto;padding:16px 14px 48px;display:flex;flex-direction:column;gap:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.metric{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.metric .l{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.metric .v{font-size:24px;font-weight:800;margin-top:2px}
+.metric .s{font-size:12px;color:var(--muted)}
+.metric .v.warn{color:var(--danger)}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.toolbar .grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.title{font-size:16px;font-weight:700}
+.sub{font-size:12.5px;color:var(--muted)}
+select,input,textarea{border:1px solid var(--border);border-radius:8px;padding:9px 10px;font-size:16px;background:#fff;color:var(--text);font-family:inherit;width:100%}
+.toolbar select{width:auto;font-size:14px;padding:8px 10px}
+.btn{border:1px solid var(--border);background:#fff;color:var(--text);padding:9px 13px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
+.btn-primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-dark)}
+.btn-danger{color:var(--danger);border-color:#fecaca}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:9px 13px;font-size:14px;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.week{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.day{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:8px;min-height:200px;display:flex;flex-direction:column;gap:8px}
+.day.today{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.day h3{font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;cursor:pointer}
+.day h3 em{font-style:normal;color:var(--muted);font-weight:600}
+.empty{font-size:12px;color:var(--muted);padding:6px 2px}
+.job{background:#fff;border:1px solid var(--border);border-left:4px solid var(--blue);border-radius:8px;padding:9px 10px;cursor:pointer;display:flex;flex-direction:column;gap:3px;text-align:left;width:100%;font-family:inherit;color:inherit}
+.job:hover{border-color:#94a3b8}
+.job.alert{border-left-color:var(--danger);background:#fff7f7}
+.job.done{border-left-color:var(--green);opacity:.85}
+.job .t{font-size:11.5px;color:var(--muted);font-weight:600}
+.job .c{font-size:14px;font-weight:700}
+.job .a{font-size:12px;color:var(--muted)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.chip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#e2e8f0;color:#334155}
+.chip.Scheduled{background:var(--blue-bg);color:var(--blue)}
+.chip.OnTheWay{background:var(--amber-bg);color:var(--amber)}
+.chip.InProgress{background:#ede9fe;color:#6d28d9}
+.chip.Completed{background:var(--green-bg);color:var(--green)}
+.chip.bad{background:var(--danger-bg);color:var(--danger)}
+.chip.warn{background:var(--amber-bg);color:var(--amber)}
+.chip.ok{background:var(--green-bg);color:var(--green)}
+.daystrip{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.daystrip button{flex:1 0 auto;min-width:56px;border:1px solid var(--border);background:#fff;border-radius:10px;padding:8px 6px;font-weight:700;font-size:12px;cursor:pointer;text-align:center;font-family:inherit;color:inherit}
+.daystrip button b{display:block;font-size:17px}
+.daystrip button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.daystrip button i{display:block;font-style:normal;font-size:10.5px;color:var(--red);font-weight:700;min-height:13px}
+.daystrip button.on i{color:#fca5a5}
+.list{display:flex;flex-direction:column;gap:10px}
+.list .job{padding:13px 14px}
+.list .job .c{font-size:16px}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.sheet{background:#fff;border-radius:16px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.sheet h2{font-size:18px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:14px}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{word-break:break-word}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions .btn{flex:1 1 140px;padding:13px}
+.status-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.status-row .btn{padding:14px 8px;font-size:15px}
+.status-row .btn.cur{background:var(--navy);color:#fff;border-color:var(--navy)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label{font-size:12px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.form .full{grid-column:1/-1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:99}
+@media(max-width:860px){.metrics{grid-template-columns:repeat(2,1fr)}.week{grid-template-columns:1fr}.day{min-height:0}.form{grid-template-columns:1fr}}
+@media(max-width:480px){header{padding:10px 12px}.roles{width:100%}.roles button{flex:1;padding:10px 4px;font-size:12.5px}.kv{grid-template-columns:90px 1fr}main{padding:12px 10px 40px}.metric .v{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-mark">MGD</div><div><h1>Melikson Installer Schedule</h1><span id="who"></span></div></div>
+  <div class="roles" id="roles"></div>
+</header>
+<div id="banner"></div>
+<main id="app"></main>
+<div id="modal"></div>
+<script>
+var ROLES=[["owner","Owner"],["manager","Manager"],["secretary","Secretary"],["installer","Installer"]];
+var STATUSES=["Scheduled","On the Way","In Progress","Completed"];
+var PARTS=["Ready","Partial","Waiting on Parts"];
+var WINDOWS=["8-10 AM","10 AM-12 PM","12-2 PM","2-4 PM"];
+var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var st={role:localStorage.getItem("role")||"owner",installerUser:localStorage.getItem("installerUser")||"Italo",jobs:[],installers:["Italo"],weekStart:null,view:"week",day:null,filter:"All",loaded:false};
+if(!ROLES.some(function(r){return r[0]===st.role}))st.role="owner";
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function fd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var w=x.getDay();x.setDate(x.getDate()-(w===0?6:w-1));return x}
+function money(n){return "$"+Number(n||0).toLocaleString("en-US",{maximumFractionDigits:0})}
+function cls(s){return s.replace(/\s/g,"")}
+var today=fd(new Date());
+st.weekStart=mondayOf(new Date());
+function canPrice(){return st.role==="owner"||st.role==="manager"}
+function canEdit(){return st.role!=="installer"}
+
+function api(method,url,body){
+  var h={"X-Role":st.role,"X-Installer":st.installerUser};
+  if(body)h["Content-Type"]="application/json";
+  return fetch(url,{method:method,headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){
+    return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.error||("Error "+r.status));return j});
+  });
+}
+function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+function refresh(){
+  return Promise.all([api("GET","/api/jobs"),api("GET","/api/installers")]).then(function(r){
+    st.jobs=r[0];st.installers=r[1];st.loaded=true;render();
+  }).catch(function(e){toast(e.message)});
+}
+function setRole(r){
+  st.role=r;localStorage.setItem("role",r);st.filter="All";
+  if(r==="installer"){st.view="day";var d=weekDays()[0];st.day=inWeek(today)?today:fd(d)}else if(st.view==="day"&&!st.day){st.day=today}
+  closeModal();refresh();
+}
+function weekDays(){var a=[];for(var i=0;i<6;i++)a.push(addDays(st.weekStart,i));return a}
+function inWeek(s){var d=pd(s);return d>=st.weekStart&&d<=addDays(st.weekStart,5)}
+function wi(w){var i=WINDOWS.indexOf(w);return i<0?9:i}
+function sortJobs(a){return a.slice().sort(function(x,y){return x.date<y.date?-1:x.date>y.date?1:wi(x.window)-wi(y.window)})}
+function visible(){
+  return st.jobs.filter(function(j){return st.filter==="All"||j.installer===st.filter});
+}
+function needsAttn(j){return j.status!=="Completed"&&(j.installer==="Unassigned"||j.parts!=="Ready")}
+function city(a){var p=String(a||"").split(",");return p.length>1?p[p.length-2].trim():""}
+
+function render(){
+  var rl=document.getElementById("roles");
+  rl.innerHTML=ROLES.map(function(r){return '<button class="'+(st.role===r[0]?"active":"")+'" data-act="role" data-v="'+r[0]+'">'+r[1]+'</button>'}).join("");
+  var who={owner:"Owner view (Idan)",manager:"Manager view",secretary:"Secretary view",installer:"Installer view: "+st.installerUser}[st.role];
+  document.getElementById("who").textContent=who;
+  var hasEx=st.jobs.some(function(j){return j.example});
+  document.getElementById("banner").innerHTML=hasEx?'<div class="banner"><span><b>Example Data.</b> Jobs marked (Example) are sample entries for testing.</span>'+(st.role==="owner"?'<button class="btn" data-act="clearEx">Clear Example Jobs</button>':"")+'</div>':"";
+  if(!st.loaded){document.getElementById("app").innerHTML='<div class="panel sub">Loading schedule...</div>';return}
+  var app=document.getElementById("app");
+  app.innerHTML=metricsHtml()+calendarHtml();
+}
+
+function metricsHtml(){
+  var wk=st.jobs.filter(function(j){return inWeek(j.date)});
+  var attn=wk.filter(needsAttn).length;
+  var m=[];
+  if(st.role==="installer"){
+    var td=wk.filter(function(j){return j.date===today});
+    m=[["Today",td.length,"jobs assigned"],["This Week",wk.length,"jobs assigned"],["Completed",wk.filter(function(j){return j.status==="Completed"}).length,"this week"],["Parts Issues",attn,"check before leaving",attn?1:0]];
+  }else if(st.role==="secretary"){
+    m=[["Installs This Week",wk.length,"scheduled"],["Needs Attention",attn,"unassigned or parts",attn?1:0],["Unassigned",wk.filter(function(j){return j.installer==="Unassigned"}).length,"need an installer"],["Completed",wk.filter(function(j){return j.status==="Completed"}).length,"this week"]];
+  }else{
+    var tot=wk.reduce(function(s,j){return s+(j.total||0)},0);
+    var bal=wk.reduce(function(s,j){return s+(j.status==="Completed"&&0?0:(j.total||0)-(j.deposit||0))},0);
+    var pw=wk.filter(function(j){return j.status!=="Completed"&&j.parts!=="Ready"}).length;
+    m=[["Installs This Week",wk.length,"scheduled"],["Needs Attention",attn,st.role==="manager"?pw+" waiting on parts":"unassigned or parts",attn?1:0],["Week Total",money(tot),"booked value"],["Balance Due",money(bal),"after deposits"]];
+  }
+  return '<div class="metrics">'+m.map(function(x){return '<div class="metric"><div class="l">'+x[0]+'</div><div class="v'+(x[3]?" warn":"")+'">'+x[1]+'</div><div class="s">'+x[2]+'</div></div>'}).join("")+'</div>';
+}
+
+function jobCard(j){
+  var c="job"+(needsAttn(j)?" alert":"")+(j.status==="Completed"?" done":"");
+  var chips='<span class="chip '+cls(j.status)+'">'+esc(j.status)+'</span>';
+  if(j.installer==="Unassigned")chips+='<span class="chip bad">Unassigned</span>';
+  else if(st.role!=="installer")chips+='<span class="chip">'+esc(j.installer)+'</span>';
+  if(j.parts==="Waiting on Parts")chips+='<span class="chip bad">Waiting on Parts</span>';
+  else if(j.parts==="Partial")chips+='<span class="chip warn">Parts Partial</span>';
+  else if(st.role==="manager"||st.role==="installer")chips+='<span class="chip ok">Parts Ready</span>';
+  var card='<button class="'+c+'" data-act="open" data-v="'+esc(j.id)+'"><span class="t">'+esc(j.window)+'</span><span class="c">'+esc(j.customer)+'</span><span class="a">'+esc(city(j.address)||j.address)+(j.door?" - "+esc(j.door):"")+'</span><span class="chips">'+chips+'</span></button>';
+  if(st.role==="installer"&&j.status!=="Completed")card+='<div class="actions" style="margin-top:6px"><a class="btn btn-primary" href="'+telHref(j.phone)+'">Call</a><a class="btn" target="_blank" rel="noopener" href="'+mapsUrl(j.address)+'">Navigate</a></div>';
+  return st.role==="installer"?'<div>'+card+'</div>':card;
+}
+
+function calendarHtml(){
+  var days=weekDays();
+  var ws=days[0],we=days[5];
+  var range=MON[ws.getMonth()]+" "+ws.getDate()+" - "+(we.getMonth()!==ws.getMonth()?MON[we.getMonth()]+" ":"")+we.getDate()+", "+we.getFullYear();
+  var jobs=visible();
+  var tb='<div class="toolbar"><div class="grp"><button class="btn" data-act="prev">&lt; Prev</button><button class="btn" data-act="thisweek">This Week</button><button class="btn" data-act="next">Next &gt;</button></div>'+
+    '<div class="grp"><div class="seg"><button class="'+(st.view==="week"?"on":"")+'" data-act="view" data-v="week">Week</button><button class="'+(st.view==="day"?"on":"")+'" data-act="view" data-v="day">Day</button></div>';
+  if(st.role!=="installer"){
+    tb+='<select data-change="filter"><option>All</option>'+st.installers.map(function(n){return '<option'+(st.filter===n?" selected":"")+'>'+esc(n)+'</option>'}).join("")+'</select>';
+    tb=tb.replace('<option>All</option>','<option value="All"'+(st.filter==="All"?" selected":"")+'>All installers</option>');
+    tb+='<button class="btn btn-primary" data-act="book">+ Quick Book</button>';
+    if(st.role==="owner")tb+='<button class="btn" data-act="addInst">+ Installer</button>';
+  }else if(st.installers.length>1){
+    tb+='';
+  }
+  tb+='</div></div>';
+  var head='<div style="margin-bottom:10px"><div class="title">'+(st.role==="installer"?"My Jobs: "+esc(st.installerUser):"Schedule")+'</div><div class="sub">'+range+'</div></div>';
+  var body="";
+  if(st.view==="week"){
+    if(st.role==="installer"){
+      body='<div class="list">'+days.map(function(d){return dayBlock(d,jobs)}).join("")+'</div>';
+    }else{
+      body='<div class="week">'+days.map(function(d){return dayBlock(d,jobs)}).join("")+'</div>';
+    }
+  }else{
+    if(!st.day||!inWeek(st.day))st.day=inWeek(today)?today:fd(ws);
+    var strip='<div class="daystrip">'+days.map(function(d){var s=fd(d);var n=jobs.filter(function(j){return j.date===s}).length;return '<button class="'+(st.day===s?"on":"")+'" data-act="day" data-v="'+s+'">'+DOW[d.getDay()]+'<b>'+d.getDate()+'</b><i>'+(s===today?"TODAY":(n?n+" job"+(n>1?"s":""):""))+'</i></button>'}).join("")+'</div>';
+    var dj=sortJobs(jobs.filter(function(j){return j.date===st.day}));
+    body=strip+'<div class="list">'+(dj.length?dj.map(jobCard).join(""):'<div class="empty">No jobs on this day.</div>')+'</div>';
+  }
+  return '<div class="panel">'+head+tb+body+'</div>';
+}
+function dayBlock(d,jobs){
+  var s=fd(d);var dj=sortJobs(jobs.filter(function(j){return j.date===s}));
+  return '<div class="day'+(s===today?" today":"")+'"><h3 data-act="day" data-v="'+s+'" data-goto="1"><span>'+DOW[d.getDay()]+" "+MON[d.getMonth()]+" "+d.getDate()+'</span><em>'+(s===today?"Today":dj.length+" job"+(dj.length===1?"":"s"))+'</em></h3>'+(dj.length?dj.map(jobCard).join(""):'<div class="empty">No jobs</div>')+'</div>';
+}
+
+function closeModal(){document.getElementById("modal").innerHTML=""}
+function modal(inner){document.getElementById("modal").innerHTML='<div class="overlay" data-act="overlay"><div class="sheet">'+inner+'</div></div>'}
+function mapsUrl(a){return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(a)}
+function telHref(p){return "tel:"+String(p).replace(/[^\d+]/g,"")}
+
+function openJob(id){
+  var j=st.jobs.find(function(x){return x.id===id});if(!j)return;
+  var h='<div style="display:flex;justify-content:space-between;gap:10px"><div><h2>'+esc(j.customer)+'</h2><div class="sub">'+esc(j.id)+' - '+esc(fmtDate(j.date))+', '+esc(j.window)+'</div></div><button class="btn" data-act="close">Close</button></div>';
+  h+='<div class="chips"><span class="chip '+cls(j.status)+'">'+esc(j.status)+'</span>'+(j.parts!=="Ready"?'<span class="chip '+(j.parts==="Waiting on Parts"?"bad":"warn")+'">'+esc(j.parts)+'</span>':'<span class="chip ok">Parts Ready</span>')+(j.installer==="Unassigned"?'<span class="chip bad">Unassigned</span>':"")+'</div>';
+  if(j.parts!=="Ready"&&j.status!=="Completed")h+='<div class="banner" style="border-radius:8px;background:var(--danger-bg);color:var(--danger);border:1px solid #fecaca">Parts alert: '+esc(j.parts)+'. Confirm with the warehouse before the install.</div>';
+  var rows=[["Phone",j.phone?'<a href="'+telHref(j.phone)+'">'+esc(j.phone)+'</a>':"-"],["Address",esc(j.address)||"-"],["Installer",esc(j.installer)],["Door",esc(j.door)||"-"],["Opener",esc(j.opener)||"-"],["Parts",esc(j.parts)],["Notes",esc(j.notes)||"-"]];
+  if(canPrice())rows.push(["Total",money(j.total)],["Deposit",money(j.deposit)],["Balance",money((j.total||0)-(j.deposit||0))]);
+  h+='<dl class="kv">'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join("")+'</dl>';
+  h+='<div class="actions"><a class="btn btn-primary" href="'+telHref(j.phone)+'">Call Customer</a><a class="btn" target="_blank" rel="noopener" href="'+mapsUrl(j.address)+'">Navigate</a></div>';
+  h+='<div><div class="sub" style="margin-bottom:6px;font-weight:700">Update status</div><div class="status-row">'+STATUSES.map(function(s){return '<button class="btn'+(j.status===s?" cur":"")+'" data-act="status" data-id="'+esc(j.id)+'" data-v="'+s+'">'+s+'</button>'}).join("")+'</div></div>';
+  if(canEdit()){
+    h+='<div class="actions"><button class="btn" data-act="edit" data-v="'+esc(j.id)+'">Edit Job</button>'+(st.role==="owner"?'<button class="btn btn-danger" data-act="del" data-v="'+esc(j.id)+'">Delete</button>':"")+'</div>';
+  }
+  modal(h);
+}
+function fmtDate(s){var d=pd(s);return DOW[d.getDay()]+" "+MON[d.getMonth()]+" "+d.getDate()}
+
+function opts(list,sel){return list.map(function(o){return '<option'+(o===sel?" selected":"")+'>'+esc(o)+'</option>'}).join("")}
+function formJob(id){
+  var j=id?st.jobs.find(function(x){return x.id===id}):null;
+  var v=j||{customer:"",phone:"",address:"",date:st.view==="day"&&st.day?st.day:(inWeek(today)?today:fd(st.weekStart)),window:"8-10 AM",installer:st.filter!=="All"?st.filter:"Italo",door:"",opener:"",parts:"Ready",status:"Scheduled",total:"",deposit:"",notes:""};
+  var insts=["Unassigned"].concat(st.installers.filter(function(n){return n!=="Unassigned"}));
+  var h='<h2>'+(j?"Edit Job":"Quick Book Install")+'</h2><form id="jf" class="form" data-id="'+(j?esc(j.id):"")+'">'+
+   '<label class="full">Customer<input name="customer" required value="'+esc(v.customer)+'" placeholder="Customer name"></label>'+
+   '<label>Phone<input name="phone" type="tel" value="'+esc(v.phone)+'" placeholder="(408) 555-0100"></label>'+
+   '<label>Date<input name="date" type="date" required value="'+esc(v.date)+'"></label>'+
+   '<label class="full">Address<input name="address" value="'+esc(v.address)+'" placeholder="Street, City, CA ZIP"></label>'+
+   '<label>Window<select name="window">'+opts(WINDOWS,v.window)+'</select></label>'+
+   '<label>Installer<select name="installer">'+opts(insts,v.installer)+'</select></label>'+
+   '<label class="full">Door<input name="door" value="'+esc(v.door)+'" placeholder="16x7 Insulated Steel"></label>'+
+   '<label class="full">Opener<input name="opener" value="'+esc(v.opener)+'" placeholder="LiftMaster 8500W"></label>'+
+   '<label>Parts<select name="parts">'+opts(PARTS,v.parts)+'</select></label>'+
+   '<label>Status<select name="status">'+opts(STATUSES,v.status)+'</select></label>'+
+   (canPrice()?'<label>Total ($)<input name="total" type="number" min="0" step="1" inputmode="decimal" value="'+esc(v.total)+'"></label><label>Deposit ($)<input name="deposit" type="number" min="0" step="1" inputmode="decimal" value="'+esc(v.deposit)+'"></label>':"")+
+   '<label class="full">Notes<textarea name="notes" rows="3">'+esc(v.notes)+'</textarea></label>'+
+   '<div class="full actions"><button type="button" class="btn" data-act="close">Cancel</button><button type="submit" class="btn btn-primary">'+(j?"Save Changes":"Book Install")+'</button></div></form>';
+  modal(h);
+}
+
+document.addEventListener("submit",function(e){
+  if(e.target.id!=="jf")return;e.preventDefault();
+  var f=e.target,id=f.getAttribute("data-id"),body={};
+  new FormData(f).forEach(function(v,k){body[k]=v});
+  api(id?"PUT":"POST",id?"/api/jobs/"+encodeURIComponent(id):"/api/jobs",body).then(function(){closeModal();toast(id?"Job saved":"Install booked");refresh()}).catch(function(er){toast(er.message)});
+});
+document.addEventListener("change",function(e){
+  if(e.target.getAttribute("data-change")==="filter"){st.filter=e.target.value;render()}
+});
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-act]");if(!el)return;
+  var a=el.getAttribute("data-act"),v=el.getAttribute("data-v");
+  if(a==="overlay"){if(e.target===el)closeModal();return}
+  if(a==="role")setRole(v);
+  else if(a==="prev"){st.weekStart=addDays(st.weekStart,-7);st.day=null;render()}
+  else if(a==="next"){st.weekStart=addDays(st.weekStart,7);st.day=null;render()}
+  else if(a==="thisweek"){st.weekStart=mondayOf(new Date());st.day=today;render()}
+  else if(a==="view"){st.view=v;if(v==="day"&&(!st.day||!inWeek(st.day)))st.day=inWeek(today)?today:fd(st.weekStart);render()}
+  else if(a==="day"){st.day=v;if(el.getAttribute("data-goto"))st.view="day";render()}
+  else if(a==="open")openJob(v);
+  else if(a==="close")closeModal();
+  else if(a==="book")formJob(null);
+  else if(a==="edit")formJob(v);
+  else if(a==="status"){var id=el.getAttribute("data-id");api("PUT","/api/jobs/"+encodeURIComponent(id),{status:v}).then(function(){return refresh()}).then(function(){openJob(id);toast("Status: "+v)}).catch(function(er){toast(er.message)})}
+  else if(a==="del"){if(confirm("Delete this job?"))api("DELETE","/api/jobs/"+encodeURIComponent(v)).then(function(){closeModal();toast("Job deleted");refresh()}).catch(function(er){toast(er.message)})}
+  else if(a==="clearEx"){if(confirm("Remove all example jobs?"))api("POST","/api/clear-examples").then(function(r){toast(r.removed+" example jobs removed");refresh()}).catch(function(er){toast(er.message)})}
+  else if(a==="addInst"){var n=prompt("New installer name");if(n&&n.trim())api("POST","/api/installers",{name:n}).then(function(){toast("Installer added");refresh()}).catch(function(er){toast(er.message)})}
+});
+if(st.role==="installer"){st.view="day";st.day=today}
+refresh();
+</script>
+</body>
+</html>
